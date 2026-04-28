@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>분수의 덧셈과 뺄셈 단원 정리</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F4F6FB;--white:#FFF;
+  --purple:#5C6BC0;--purple-l:#E8EAF6;
+  --teal:#26A69A;--teal-l:#E0F2F1;
+  --amber:#FFA000;--amber-l:#FFF8E1;
+  --red:#EF5350;--red-l:#FFEBEE;
+  --green:#43A047;--green-l:#E8F5E9;
+  --text:#263238;--text-m:#546E7A;
+  --shadow:0 4px 20px rgba(0,0,0,.09);--r:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+.F{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.1;margin:0 2px;font-weight:700;}
+.Fn{border-bottom:2.2px solid currentColor;padding:0 5px 2px;min-width:1.3em;text-align:center;}
+.Fd{padding:2px 5px 0;min-width:1.3em;text-align:center;}
+.MF{display:inline-flex;align-items:center;gap:1px;font-weight:700;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;}
+.header{background:linear-gradient(135deg,#5C6BC0,#7986CB);color:#fff;}
+.header-inner{max-width:960px;margin:0 auto;padding:20px 24px 0;}
+.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.logo{font-size:1.5rem;font-weight:900;}
+.score-chip{background:rgba(255,255,255,.2);border-radius:20px;padding:7px 18px;font-size:.9rem;font-weight:700;}
+.score-chip span{color:#FFD740;}
+.nav-tabs{display:flex;margin-top:12px;}
+.nav-tab{padding:13px 26px;font-size:.98rem;font-weight:700;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;border-radius:12px 12px 0 0;font-family:inherit;transition:all .2s;}
+.nav-tab:hover{color:rgba(255,255,255,.9);}
+.nav-tab.active{background:var(--bg);color:var(--purple);}
+.main{max-width:960px;margin:0 auto;padding:24px 20px 80px;}
+.section{display:none;}
+.section.active{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sec-title{font-size:1.5rem;font-weight:900;color:var(--purple);margin-bottom:22px;}
+/* ── Concept Cards ── */
+.concept-card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px;border-top:5px solid var(--purple);}
+.c2{border-top-color:var(--amber)!important;}.c3{border-top-color:var(--teal)!important;}
+.c4{border-top-color:#2196F3!important;}.c5{border-top-color:#E91E63!important;}.c6{border-top-color:#F57C00!important;}
+.cc-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px dashed #eee;}
+.cc-num{width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;flex-shrink:0;}
+.n2{background:var(--amber)!important;}.n3{background:var(--teal)!important;}
+.n4{background:#2196F3!important;}.n5{background:#E91E63!important;}.n6{background:#F57C00!important;}
+.cc-title{font-size:1.15rem;font-weight:700;}
+.cc-body{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
+@media(max-width:680px){.cc-body{grid-template-columns:1fr;}}
+.cc-left{display:flex;flex-direction:column;gap:14px;}
+.cc-text{font-size:.93rem;line-height:2;color:var(--text-m);}
+.cc-text strong{color:var(--text);}
+.formula-box{background:var(--purple-l);border-radius:12px;padding:16px 14px;font-size:1rem;font-weight:700;}
+.fb2{background:var(--amber-l)!important;}.fb3{background:var(--teal-l)!important;}
+.fb4{background:#E3F2FD!important;}.fb5{background:#FCE4EC!important;}.fb6{background:#FFF3E0!important;}
+.formula-eq{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:1rem;line-height:2.4;text-align:center;}
+.op{font-size:1.15rem;color:var(--purple);font-weight:900;}
+.eq{font-size:1.15rem;font-weight:900;}
+.formula-step{font-size:.78rem;color:var(--text-m);margin-top:10px;line-height:2;text-align:left;border-top:1px dashed #ccc;padding-top:8px;}
+.slab{font-weight:700;color:var(--purple);}
+.illus{background:var(--bg);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+/* ── Quiz ── */
+.stage-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.stage-btn{border:none;border-radius:8px;padding:8px 14px;font-size:.84rem;font-weight:700;cursor:pointer;font-family:inherit;background:#e8e8e8;color:var(--text-m);transition:all .2s;}
+.stage-btn.active{background:var(--purple);color:#fff;box-shadow:0 3px 10px rgba(92,107,192,.4);}
+.stage-btn.done{background:var(--green);color:#fff;}
+.stage-btn.locked{background:#eee;color:#bbb;cursor:not-allowed;}
+.stage-name{font-size:.9rem;color:var(--text-m);margin-bottom:10px;font-weight:700;}
+.prog-wrap{background:#e0e0e0;height:6px;border-radius:4px;margin-bottom:18px;}
+.prog-fill{height:100%;background:var(--purple);border-radius:4px;transition:width .4s;}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+@media(max-width:580px){.quiz-grid{grid-template-columns:1fr;}}
+.quiz-card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;border:2.5px solid transparent;transition:all .25s;}
+.quiz-card:hover{border-color:var(--purple-l);}
+.quiz-card.correct{border-color:var(--green)!important;background:var(--green-l);}
+.quiz-card.wrong{border-color:var(--red)!important;background:var(--red-l);}
+.q-num{font-size:.8rem;color:var(--text-m);font-weight:700;margin-bottom:8px;}
+.q-prob{font-size:1.05rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:2.4;}
+.q-op{font-size:1.25rem;color:var(--purple);font-weight:900;}
+.ainp-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.ainp-col{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.ai{border:2px solid #CBD5E0;border-radius:8px;padding:6px 2px;text-align:center;font-size:.92rem;font-family:inherit;font-weight:700;width:42px;transition:border-color .2s;}
+.ai-whole{width:48px;}
+.ai-bar{width:36px;height:2px;background:#CBD5E0;border-radius:1px;margin:1px 0;}
+.ai.ok{border-color:var(--green);background:var(--green-l);}
+.ai.ng{border-color:var(--red);background:var(--red-l);}
+.q-mark{font-size:1.4rem;margin-left:4px;}
+.check-btn{background:var(--purple);color:#fff;border:none;border-radius:50px;padding:14px 44px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(92,107,192,.35);transition:all .2s;display:block;margin:22px auto 0;}
+.check-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(92,107,192,.45);}
+.score-disp{text-align:center;margin-top:14px;font-size:1rem;font-weight:700;color:var(--purple);}
+/* ── Wrong Notes ── */
+.note-card{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:16px;border-left:5px solid var(--red);}
+.nc-hint{background:var(--purple-l);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.88rem;line-height:1.8;color:var(--text-m);}
+.nc-retry{background:var(--amber-l);border-radius:10px;padding:12px 14px;margin-top:10px;}
+.nc-retry-label{font-size:.85rem;font-weight:700;color:#8a5700;margin-bottom:8px;}
+.btn-nc{background:var(--purple);color:#fff;border:none;border-radius:8px;padding:9px 20px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.88rem;margin-top:10px;}
+.btn-nc:hover{opacity:.9;}
+.empty-note{text-align:center;padding:60px 20px;color:var(--text-m);}
+.empty-note .emoji{font-size:3rem;margin-bottom:14px;}
+/* ── Popup ── */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:999;border-radius:16px;padding:16px 30px;font-size:1rem;font-weight:700;color:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center;max-width:280px;}
+.popup.show{transform:translate(-50%,-50%) scale(1);}
+.popup.s{background:linear-gradient(135deg,#43a047,#66bb6a);}
+.popup.e{background:linear-gradient(135deg,#ef5350,#e53935);}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.cf{position:fixed;top:-30px;font-size:1.3rem;animation:fall 3s ease forwards;z-index:700;pointer-events:none;}
+
+</style>
+</head>
+<body>
+<div class="popup" id="popup"></div>
+<div class="header">
+  <div class="header-inner">
+    <div class="header-row">
+      <div class="logo">📚 분수 덧셈·뺄셈 단원 정리</div>
+      <div class="score-chip">점수: <span id="scoreNum">0</span> / 100</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab(0)">📖 핵심 정리</button>
+      <button class="nav-tab" onclick="switchTab(1)">✏️ 문제 풀기</button>
+      <button class="nav-tab" onclick="switchTab(2)">📝 오답 노트</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- TAB 0: 핵심 개념 정리 -->
+<div class="section active" id="tab0">
+  <div class="sec-title">📖 핵심 개념 정리</div>
+  
+  <div class="concept-card ">
+    <div class="cc-header">
+      <div class="cc-num ">1</div>
+      <div class="cc-title">분모가 같은 <strong>진분수의 덧셈</strong> (합 &lt; 1)</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text"><strong>분모는 그대로,</strong><br>분자끼리 더해요.<br><br>합이 1보다 작으면<br>그대로 분수로 써요.</div>
+        <div class="formula-box "><div class="formula-eq"><span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span> <span class="op">+</span> <span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span> <span class="eq">=</span> <span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></div><div class="formula-step"><span class="slab">분자:</span> 1 + 2 = 3<br><span class="slab">분모:</span> 그대로 4</div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 310 280">
+<text x="35" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#5C6BC0">1</text><line x1="21" y1="36" x2="49" y2="36" stroke="#5C6BC0" stroke-width="2"/><text x="35" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#5C6BC0">4</text><rect x="70" y="14" width="52" height="44" rx="3" fill="#5C6BC0"/><rect x="125" y="14" width="52" height="44" rx="3" fill="#E8EAF6" stroke="#9FA8DA" stroke-width="1.2"/><rect x="180" y="14" width="52" height="44" rx="3" fill="#E8EAF6" stroke="#9FA8DA" stroke-width="1.2"/><rect x="235" y="14" width="52" height="44" rx="3" fill="#E8EAF6" stroke="#9FA8DA" stroke-width="1.2"/><text x="15" y="102" text-anchor="middle" font-size="24" font-weight="900" fill="#5C6BC0">+</text><text x="35" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#9FA8DA">2</text><line x1="21" y1="96" x2="49" y2="96" stroke="#9FA8DA" stroke-width="2"/><text x="35" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#9FA8DA">4</text><rect x="70" y="74" width="52" height="44" rx="3" fill="#9FA8DA"/><rect x="125" y="74" width="52" height="44" rx="3" fill="#9FA8DA"/><rect x="180" y="74" width="52" height="44" rx="3" fill="#E8EAF6" stroke="#9FA8DA" stroke-width="1.2"/><rect x="235" y="74" width="52" height="44" rx="3" fill="#E8EAF6" stroke="#9FA8DA" stroke-width="1.2"/><line x1="10" y1="130" x2="296" y2="130" stroke="#CBD5E0" stroke-width="2"/><text x="35" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#43A047">3</text><line x1="21" y1="158" x2="49" y2="158" stroke="#43A047" stroke-width="2"/><text x="35" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#43A047">4</text><rect x="70" y="136" width="52" height="44" rx="3" fill="#43A047"/><rect x="125" y="136" width="52" height="44" rx="3" fill="#43A047"/><rect x="180" y="136" width="52" height="44" rx="3" fill="#43A047"/><rect x="235" y="136" width="52" height="44" rx="3" fill="#E8F5E9" stroke="#9FA8DA" stroke-width="1.2"/><line x1="70" y1="192" x2="122" y2="192" stroke="#aaa" stroke-width="1.2"/><text x="96" y="206" text-anchor="middle" font-size="10" fill="#78909C">1칸</text><text x="96" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#78909C">1</text><line x1="87" y1="223" x2="105" y2="223" stroke="#78909C" stroke-width="2"/><text x="96" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#78909C">4</text><rect x="10" y="248" width="290" height="26" rx="8" fill="#E8EAF6"/><text x="155" y="261" text-anchor="middle" font-size="11" fill="#3949AB" font-weight="700">분모는 그대로, 분자끼리 더해요!</text><text x="155" y="271" text-anchor="middle" font-size="9.5" fill="#3949AB">합이 1보다 크면 대분수로 바꿔요</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="concept-card c2">
+    <div class="cc-header">
+      <div class="cc-num n2">2</div>
+      <div class="cc-title">분모가 같은 <strong>진분수의 뺄셈</strong></div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text"><strong>분모는 그대로,</strong><br>분자끼리 빼요.<br><br>큰 분자 − 작은 분자</div>
+        <div class="formula-box fb2"><div class="formula-eq"><span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span> <span class="op" style="color:var(--amber)">−</span> <span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span> <span class="eq">=</span> <span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">8</span></span></div><div class="formula-step"><span class="slab" style="color:var(--amber)">분자:</span> 5 − 3 = 2<br><span class="slab" style="color:var(--amber)">분모:</span> 그대로 8</div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 310 270">
+<rect x="114" y="2" width="132" height="34" rx="5" fill="#FFEBEE"/><text x="148" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#e53935">3</text><line x1="139" y1="18" x2="157" y2="18" stroke="#e53935" stroke-width="2"/><text x="148" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#e53935">8</text><text x="165" y="22" font-size="10" fill="#e53935" font-weight="700"> 빼기 →</text><text x="35" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#FFA000">5</text><line x1="21" y1="47" x2="49" y2="47" stroke="#FFA000" stroke-width="2"/><text x="35" y="67" text-anchor="middle" font-size="15" font-weight="700" fill="#FFA000">8</text><rect x="70" y="28" width="28" height="34" rx="3" fill="#FFA000"/><rect x="100" y="28" width="28" height="34" rx="3" fill="#FFA000"/><rect x="130" y="28" width="28" height="34" rx="3" fill="#FFA000"/><rect x="160" y="28" width="28" height="34" rx="3" fill="#FFA000"/><rect x="190" y="28" width="28" height="34" rx="3" fill="#FFA000"/><rect x="220" y="28" width="28" height="34" rx="3" fill="#FFF8E1" stroke="#FFD54F" stroke-width="1.2"/><rect x="250" y="28" width="28" height="34" rx="3" fill="#FFF8E1" stroke="#FFD54F" stroke-width="1.2"/><rect x="280" y="28" width="28" height="34" rx="3" fill="#FFF8E1" stroke="#FFD54F" stroke-width="1.2"/><line x1="133" y1="31" x2="155" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="155" y1="31" x2="133" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="163" y1="31" x2="185" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="185" y1="31" x2="163" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="193" y1="31" x2="215" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="215" y1="31" x2="193" y2="59" stroke="#e53935" stroke-width="2.2"/><line x1="70" y1="74" x2="308" y2="74" stroke="#aaa" stroke-width="1.2"/><line x1="70" y1="70" x2="70" y2="78" stroke="#999" stroke-width="1.5"/><line x1="308" y1="70" x2="308" y2="78" stroke="#999" stroke-width="1.5"/><text x="70" y="88" text-anchor="middle" font-size="10" fill="#78909C">0</text><text x="308" y="88" text-anchor="middle" font-size="10" fill="#78909C">1</text><line x1="10" y1="104" x2="296" y2="104" stroke="#CBD5E0" stroke-width="2"/><text x="35" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#43A047">2</text><line x1="21" y1="130" x2="49" y2="130" stroke="#43A047" stroke-width="2"/><text x="35" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#43A047">8</text><rect x="70" y="112" width="28" height="34" rx="3" fill="#43A047"/><rect x="100" y="112" width="28" height="34" rx="3" fill="#43A047"/><rect x="130" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><rect x="160" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><rect x="190" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><rect x="220" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><rect x="250" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><rect x="280" y="112" width="28" height="34" rx="3" fill="#E8F5E9" stroke="#FFD54F" stroke-width="1.2"/><line x1="70" y1="155" x2="98" y2="155" stroke="#aaa" stroke-width="1.2"/><text x="84" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#78909C">1</text><line x1="75" y1="173" x2="93" y2="173" stroke="#78909C" stroke-width="2"/><text x="84" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#78909C">8</text><rect x="10" y="198" width="290" height="22" rx="7" fill="#FFF8E1"/><text x="155" y="213" text-anchor="middle" font-size="11" fill="#E65100" font-weight="700">분모는 그대로, 분자끼리 빼요!</text><text x="10" y="240" font-size="12" fill="#546E7A">계산: </text><text x="68" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#FFA000">5</text><line x1="57" y1="237" x2="79" y2="237" stroke="#FFA000" stroke-width="2"/><text x="68" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#FFA000">8</text><text x="85" y="240" font-size="14" fill="#555"> - </text><text x="106" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#e53935">3</text><line x1="95" y1="237" x2="117" y2="237" stroke="#e53935" stroke-width="2"/><text x="106" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#e53935">8</text><text x="121" y="240" font-size="14" fill="#555"> = </text><text x="148" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#555">5-3</text><line x1="133" y1="237" x2="163" y2="237" stroke="#555" stroke-width="2"/><text x="148" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#555">8</text><text x="167" y="240" font-size="14" fill="#555"> = </text><text x="188" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#43A047">2</text><line x1="177" y1="237" x2="199" y2="237" stroke="#43A047" stroke-width="2"/><text x="188" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#43A047">8</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="concept-card c3">
+    <div class="cc-header">
+      <div class="cc-num n3">3</div>
+      <div class="cc-title">분모가 같은 <strong>진분수의 덧셈</strong> (합 &gt; 1)</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text">분자끼리 더하면<br>분모보다 클 수 있어요!<br><br>그럴 땐 <strong>대분수로</strong><br>바꿔줘요.</div>
+        <div class="formula-box fb3"><div class="formula-eq"><span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span> <span class="op">+</span> <span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span> <span class="eq">=</span> <span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">5</span></span> <span class="eq">=</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span></span></div><div class="formula-step"><span class="slab">분자:</span> 2+4=6 (6&gt;5이므로 대분수로!)<br><span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">5</span></span> = <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span></span></div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 320 310">
+<text x="35" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="#5C6BC0">2</text><line x1="22" y1="30" x2="48" y2="30" stroke="#5C6BC0" stroke-width="2"/><text x="35" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#5C6BC0">5</text><rect x="70" y="12" width="26" height="28" rx="3" fill="#5C6BC0"/><rect x="98" y="12" width="26" height="28" rx="3" fill="#5C6BC0"/><rect x="126" y="12" width="26" height="28" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="154" y="12" width="26" height="28" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="182" y="12" width="26" height="28" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><text x="15" y="89" text-anchor="middle" font-size="22" font-weight="900" fill="#5C6BC0">+</text><text x="35" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#26A69A">4</text><line x1="22" y1="83" x2="48" y2="83" stroke="#26A69A" stroke-width="2"/><text x="35" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#26A69A">5</text><rect x="70" y="64" width="26" height="28" rx="3" fill="#26A69A"/><rect x="98" y="64" width="26" height="28" rx="3" fill="#26A69A"/><rect x="126" y="64" width="26" height="28" rx="3" fill="#26A69A"/><rect x="154" y="64" width="26" height="28" rx="3" fill="#26A69A"/><rect x="182" y="64" width="26" height="28" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><line x1="10" y1="105" x2="308" y2="105" stroke="#CBD5E0" stroke-width="2"/><text x="14" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#43A047">1</text><text x="38" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">1</text><line x1="27" y1="130" x2="49" y2="130" stroke="#43A047" stroke-width="1.8"/><text x="38" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">5</text><rect x="70" y="114" width="26" height="28" rx="3" fill="#43A047"/><rect x="98" y="114" width="26" height="28" rx="3" fill="#43A047"/><rect x="126" y="114" width="26" height="28" rx="3" fill="#43A047"/><rect x="154" y="114" width="26" height="28" rx="3" fill="#43A047"/><rect x="182" y="114" width="26" height="28" rx="3" fill="#43A047"/><rect x="70" y="148" width="26" height="28" rx="3" fill="#a5d6a7"/><rect x="98" y="148" width="26" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="126" y="148" width="26" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="154" y="148" width="26" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="182" y="148" width="26" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><line x1="70" y1="183" x2="208" y2="183" stroke="#5C6BC0" stroke-width="1.5"/><line x1="70" y1="179" x2="70" y2="187" stroke="#5C6BC0" stroke-width="1.5"/><line x1="208" y1="179" x2="208" y2="187" stroke="#5C6BC0" stroke-width="1.5"/><text x="139" y="196" text-anchor="middle" font-size="10" fill="#5C6BC0">1 전체</text><line x1="70" y1="215" x2="346" y2="215" stroke="#aaa" stroke-width="1.2"/><line x1="70" y1="211" x2="70" y2="219" stroke="#aaa" stroke-width="1.5"/><text x="70" y="231" text-anchor="middle" font-size="11" fill="#78909C">0</text><line x1="208" y1="211" x2="208" y2="219" stroke="#aaa" stroke-width="1.5"/><text x="208" y="231" text-anchor="middle" font-size="11" fill="#78909C">1</text><line x1="346" y1="211" x2="346" y2="219" stroke="#aaa" stroke-width="1.5"/><text x="346" y="231" text-anchor="middle" font-size="11" fill="#78909C">2</text><rect x="10" y="242" width="300" height="50" rx="8" fill="#E8EAF6"/>
+<text x="160" y="255" text-anchor="middle" font-size="11" fill="#3949AB" font-weight="700">분자끼리 더하면 6/5 → 대분수로 바꿔요!</text>
+<text x="84" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#3949AB">6</text>
+<line x1="75" y1="281" x2="93" y2="281" stroke="#3949AB" stroke-width="2"/>
+<text x="84" y="296" text-anchor="middle" font-size="10" font-weight="700" fill="#3949AB">5</text>
+<text x="97" y="283" font-size="10" fill="#3949AB"> = </text>
+<text x="108" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#3949AB">1</text>
+<text x="132" y="273" text-anchor="middle" font-size="9" font-weight="700" fill="#3949AB">1</text>
+<line x1="121" y1="279" x2="143" y2="279" stroke="#3949AB" stroke-width="1.8"/>
+<text x="132" y="292" text-anchor="middle" font-size="9" font-weight="700" fill="#3949AB">5</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="concept-card c4">
+    <div class="cc-header">
+      <div class="cc-num n4">4</div>
+      <div class="cc-title">분모가 같은 <strong>대분수의 덧셈</strong></div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text">자연수끼리,<br>분수끼리<br>따로 더해요.<br><br>편한 방법을 골라요 😊</div>
+        <div class="formula-box fb4"><div class="formula-eq" style="font-size:.93rem"><span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span></span> <span class="op" style="color:var(--teal)">+</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span></span> <span class="eq">=</span> <span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span></div><div class="formula-step"><span class="slab" style="color:var(--teal)">자연수:</span> 2+1=3<br><span class="slab" style="color:var(--teal)">분수:</span> <span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span>+<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span>=<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 310 256">
+<line x1="65" y1="222" x2="65" y2="230" stroke="#aaa" stroke-width="1.5"/><text x="65" y="241" text-anchor="middle" font-size="10" fill="#78909C">0</text><line x1="103" y1="222" x2="103" y2="230" stroke="#aaa" stroke-width="1.5"/><text x="103" y="241" text-anchor="middle" font-size="10" fill="#78909C">1</text><line x1="141" y1="222" x2="141" y2="230" stroke="#aaa" stroke-width="1.5"/><text x="141" y="241" text-anchor="middle" font-size="10" fill="#78909C">2</text><line x1="179" y1="222" x2="179" y2="230" stroke="#aaa" stroke-width="1.5"/><text x="179" y="241" text-anchor="middle" font-size="10" fill="#78909C">3</text><line x1="217" y1="222" x2="217" y2="230" stroke="#aaa" stroke-width="1.5"/><text x="217" y="241" text-anchor="middle" font-size="10" fill="#78909C">4</text><line x1="65" y1="226" x2="217" y2="226" stroke="#aaa" stroke-width="1.2"/><text x="24" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#26A69A">2</text><text x="44" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">2</text><line x1="33" y1="29" x2="55" y2="29" stroke="#26A69A" stroke-width="1.8"/><text x="44" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">5</text><rect x="65" y="14" width="76" height="24" rx="3" fill="#26A69A"/><line x1="103" y1="14" x2="103" y2="38" stroke="#fff" stroke-width="1.5"/><rect x="141" y="14" width="8" height="24" rx="3" fill="#80CBC4"/><rect x="149" y="14" width="8" height="24" rx="3" fill="#80CBC4"/><rect x="157" y="14" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="165" y="14" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="173" y="14" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><text x="10" y="73" text-anchor="middle" font-size="22" font-weight="900" fill="#26A69A">+</text><text x="24" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#26A69A">1</text><text x="44" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">1</text><line x1="33" y1="67" x2="55" y2="67" stroke="#26A69A" stroke-width="1.8"/><text x="44" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">5</text><rect x="65" y="52" width="38" height="24" rx="3" fill="#26A69A"/><rect x="103" y="52" width="8" height="24" rx="3" fill="#80CBC4"/><rect x="111" y="52" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="119" y="52" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="127" y="52" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><rect x="135" y="52" width="8" height="24" rx="3" fill="#E0F2F1" stroke="#b2dfdb" stroke-width="1.2"/><line x1="10" y1="92" x2="300" y2="92" stroke="#CBD5E0" stroke-width="2"/><text x="24" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#43A047">3</text><text x="44" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">3</text><line x1="33" y1="115" x2="55" y2="115" stroke="#43A047" stroke-width="1.8"/><text x="44" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">5</text><rect x="65" y="100" width="114" height="24" rx="3" fill="#43A047"/><line x1="103" y1="100" x2="103" y2="124" stroke="#fff" stroke-width="1.5"/><line x1="141" y1="100" x2="141" y2="124" stroke="#fff" stroke-width="1.5"/><rect x="179" y="100" width="8" height="24" rx="3" fill="#a5d6a7"/><rect x="187" y="100" width="8" height="24" rx="3" fill="#a5d6a7"/><rect x="195" y="100" width="8" height="24" rx="3" fill="#a5d6a7"/><rect x="203" y="100" width="8" height="24" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="211" y="100" width="8" height="24" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><text x="10" y="145" font-size="11" fill="#546E7A">자연수끼리: 2+1=3</text>
+    <text x="10" y="175" font-size="11" fill="#546E7A">분수끼리: </text>
+    <text x="82" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">2</text>
+    <line x1="72" y1="172" x2="92" y2="172" stroke="#26A69A" stroke-width="2"/>
+    <text x="82" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">5</text>
+    <text x="96" y="175" font-size="12" fill="#555">+</text>
+    <text x="111" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">1</text>
+    <line x1="101" y1="172" x2="121" y2="172" stroke="#26A69A" stroke-width="2"/>
+    <text x="111" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="#26A69A">5</text>
+    <text x="126" y="175" font-size="12" fill="#555">=</text>
+    <text x="143" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">3</text>
+    <line x1="133" y1="172" x2="153" y2="172" stroke="#43A047" stroke-width="2"/>
+    <text x="143" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">5</text>
+    <text x="65" y="215" font-size="9" fill="#78909C">|← 1칸 →|← 1/5 →|</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="concept-card c5">
+    <div class="cc-header">
+      <div class="cc-num n5">5</div>
+      <div class="cc-title"><strong>대분수의 뺄셈</strong> (받아내림 없음)</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text">자연수끼리, 분수끼리<br>따로 빼요.<br><br>분수 부분: 큰 분자 − 작은 분자<br>(받아내림 없음)</div>
+        <div class="formula-box fb5"><div class="formula-eq" style="font-size:.93rem"><span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span> <span class="op" style="color:#E91E63">−</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span></span> <span class="eq">=</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span></div><div class="formula-step"><span class="slab" style="color:#E91E63">자연수:</span> 2−1=1<br><span class="slab" style="color:#E91E63">분수:</span> <span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>−<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span>=<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 310 292">
+<text x="12" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#E91E63">2</text><text x="36" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#E91E63">3</text><line x1="25" y1="33" x2="47" y2="33" stroke="#E91E63" stroke-width="1.8"/><text x="36" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#E91E63">4</text><rect x="65" y="18" width="92" height="28" rx="3" fill="#F48FB1"/><line x1="111" y1="18" x2="111" y2="46" stroke="#fff" stroke-width="1.5"/><rect x="157" y="18" width="12" height="28" rx="3" fill="#FFCDD2"/><rect x="169" y="18" width="12" height="28" rx="3" fill="#FFCDD2"/><rect x="181" y="18" width="12" height="28" rx="3" fill="#FFCDD2"/><rect x="193" y="18" width="12" height="28" rx="3" fill="#FCE4EC" stroke="#F48FB1" stroke-width="1.2"/><line x1="68" y1="21" x2="108" y2="43" stroke="#e53935" stroke-width="2.2"/><line x1="108" y1="21" x2="68" y2="43" stroke="#e53935" stroke-width="2.2"/><line x1="160" y1="21" x2="166" y2="43" stroke="#e53935" stroke-width="2.2"/><line x1="166" y1="21" x2="160" y2="43" stroke="#e53935" stroke-width="2.2"/><rect x="65" y="58" width="175" height="40" rx="5" fill="#FFEBEE"/>
+    <text x="68" y="82" font-size="10" fill="#e53935" font-weight="700">← 빼기</text>
+    <text x="110" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#e53935">1</text>
+    <text x="134" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#e53935">1</text>
+    <line x1="123" y1="79" x2="145" y2="79" stroke="#e53935" stroke-width="1.8"/>
+    <text x="134" y="93" text-anchor="middle" font-size="9" font-weight="700" fill="#e53935">4</text>
+    <text x="158" y="82" font-size="10" fill="#e53935" font-weight="700"> →</text><text x="10" y="110" font-size="11" fill="#455A64" font-weight="700">자연수: 2 − 1 = 1</text>
+    <text x="10" y="142" font-size="11" fill="#455A64" font-weight="700">분수: </text>
+    <text x="56" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">3</text>
+    <line x1="46" y1="138" x2="66" y2="138" stroke="#455A64" stroke-width="2"/>
+    <text x="56" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">4</text>
+    <text x="70" y="142" font-size="12" fill="#455A64"> − </text>
+    <text x="87" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">1</text>
+    <line x1="77" y1="138" x2="97" y2="138" stroke="#455A64" stroke-width="2"/>
+    <text x="87" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">4</text>
+    <text x="101" y="142" font-size="12" fill="#455A64"> = </text>
+    <text x="118" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">2</text>
+    <line x1="108" y1="138" x2="128" y2="138" stroke="#43A047" stroke-width="2"/>
+    <text x="118" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">4</text><line x1="10" y1="162" x2="298" y2="162" stroke="#CBD5E0" stroke-width="2"/><text x="12" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#43A047">1</text><text x="36" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">2</text><line x1="25" y1="188" x2="47" y2="188" stroke="#43A047" stroke-width="1.8"/><text x="36" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">4</text><rect x="65" y="174" width="46" height="28" rx="3" fill="#43A047"/><rect x="111" y="174" width="12" height="28" rx="3" fill="#a5d6a7"/><rect x="123" y="174" width="12" height="28" rx="3" fill="#a5d6a7"/><rect x="135" y="174" width="12" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="147" y="174" width="12" height="28" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><line x1="65" y1="210" x2="65" y2="218" stroke="#aaa" stroke-width="1.5"/><text x="65" y="229" text-anchor="middle" font-size="10" fill="#78909C">0</text><line x1="111" y1="210" x2="111" y2="218" stroke="#aaa" stroke-width="1.5"/><text x="111" y="229" text-anchor="middle" font-size="10" fill="#78909C">1</text><line x1="157" y1="210" x2="157" y2="218" stroke="#aaa" stroke-width="1.5"/><text x="157" y="229" text-anchor="middle" font-size="10" fill="#78909C">2</text><line x1="65" y1="214" x2="157" y2="214" stroke="#aaa" stroke-width="1.2"/><rect x="10" y="238" width="290" height="48" rx="8" fill="#FCE4EC"/><text x="155" y="252" text-anchor="middle" font-size="11" fill="#880E4F" font-weight="700">분수 부분 비교!</text><text x="56" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#880E4F">3</text><line x1="46" y1="272" x2="66" y2="272" stroke="#880E4F" stroke-width="2"/><text x="56" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#880E4F">4</text><text x="70" y="276" font-size="13" fill="#880E4F" font-weight="700"> &gt; </text><text x="87" y="265" text-anchor="middle" font-size="11" font-weight="700" fill="#880E4F">1</text><line x1="77" y1="272" x2="97" y2="272" stroke="#880E4F" stroke-width="2"/><text x="87" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#880E4F">4</text><text x="102" y="276" font-size="11" fill="#880E4F" font-weight="700"> → 바로 뺄 수 있어요!</text></svg>
+      </div>
+    </div>
+  </div>
+  <div class="concept-card c6">
+    <div class="cc-header">
+      <div class="cc-num n6">6</div>
+      <div class="cc-title"><strong>자연수 − 대분수</strong> (받아내림)</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        <div class="cc-text">분수 부분끼리 못 빼면<br><strong>자연수에서 1을 빌려요!</strong><br><br>예: 3 = 2 + <span class="F" style="color:#F57C00"><span class="Fn">3</span><span class="Fd">3</span></span><br>(3을 가분수로 변환)</div>
+        <div class="formula-box fb6"><div class="formula-eq" style="font-size:.93rem"><strong>3</strong> <span class="op" style="color:#F57C00">−</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">3</span></span></span> <span class="eq">=</span> <span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">3</span></span></span></div><div class="formula-step">3 = <span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">3</span></span></span><br>자연수: 2−1=1, 분수: <span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">3</span></span>−<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">3</span></span>=<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">3</span></span></div></div>
+      </div>
+      <div class="illus">
+        <svg width="100%" viewBox="0 0 310 340">
+<text x="10" y="22" font-size="11" fill="#546E7A" font-weight="700">자연수 3을 2와</text>
+    <text x="118" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#F57C00">3</text>
+    <line x1="108" y1="20" x2="128" y2="20" stroke="#F57C00" stroke-width="2"/>
+    <text x="118" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#F57C00">3</text>
+    <text x="131" y="22" font-size="11" fill="#546E7A">으로 바꿔요!</text><text x="12" y="52" font-size="13" font-weight="700" fill="#F57C00">3</text><rect x="65" y="32" width="38" height="26" rx="3" fill="#FFCC80"/><rect x="107" y="32" width="38" height="26" rx="3" fill="#FFCC80"/><rect x="149" y="32" width="38" height="26" rx="3" fill="#FFCC80"/><path d="M168,32 Q168,64 158,66" stroke="#F57C00" stroke-width="1.8" fill="none" marker-end="url(#arr)"/><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#F57C00"/></marker></defs><text x="176" y="56" font-size="9" fill="#F57C00">1 빌리기</text><text x="12" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#F57C00">2</text><text x="36" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#F57C00">3</text><line x1="25" y1="99" x2="47" y2="99" stroke="#F57C00" stroke-width="1.8"/><text x="36" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="#F57C00">3</text><rect x="65" y="84" width="76" height="26" rx="3" fill="#FFCC80"/><line x1="103" y1="84" x2="103" y2="110" stroke="#fff" stroke-width="1.5"/><rect x="141" y="84" width="14" height="26" rx="3" fill="#FFB74D"/><rect x="155" y="84" width="14" height="26" rx="3" fill="#FFB74D"/><rect x="169" y="84" width="14" height="26" rx="3" fill="#FFB74D"/><line x1="68" y1="87" x2="100" y2="107" stroke="#e53935" stroke-width="2.2"/><line x1="100" y1="87" x2="68" y2="107" stroke="#e53935" stroke-width="2.2"/><line x1="144" y1="87" x2="152" y2="107" stroke="#e53935" stroke-width="2.2"/><line x1="152" y1="87" x2="144" y2="107" stroke="#e53935" stroke-width="2.2"/><line x1="158" y1="87" x2="166" y2="107" stroke="#e53935" stroke-width="2.2"/><line x1="166" y1="87" x2="158" y2="107" stroke="#e53935" stroke-width="2.2"/><rect x="65" y="122" width="160" height="34" rx="5" fill="#FFEBEE"/><text x="68" y="142" font-size="10" fill="#e53935" font-weight="700">← 빼기</text><text x="110" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#e53935">1</text><text x="134" y="133" text-anchor="middle" font-size="9" font-weight="700" fill="#e53935">2</text><line x1="123" y1="139" x2="145" y2="139" stroke="#e53935" stroke-width="1.8"/><text x="134" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#e53935">3</text><text x="148" y="142" font-size="10" fill="#e53935" font-weight="700"> →</text><text x="10" y="172" font-size="11" fill="#455A64" font-weight="700">자연수: 2 − 1 = 1</text><text x="10" y="196" font-size="11" fill="#455A64" font-weight="700">분수: </text><text x="55" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">3</text><line x1="45" y1="192" x2="65" y2="192" stroke="#455A64" stroke-width="2"/><text x="55" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#455A64">3</text><text x="69" y="196" font-size="12" fill="#455A64"> − </text><text x="86" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#e53935">2</text><line x1="76" y1="192" x2="96" y2="192" stroke="#e53935" stroke-width="2"/><text x="86" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#e53935">3</text><text x="100" y="196" font-size="12" fill="#455A64"> = </text><text x="117" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">1</text><line x1="107" y1="192" x2="127" y2="192" stroke="#43A047" stroke-width="2"/><text x="117" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">3</text><line x1="10" y1="218" x2="298" y2="218" stroke="#CBD5E0" stroke-width="2"/><text x="12" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#43A047">1</text><text x="36" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">1</text><line x1="25" y1="244" x2="47" y2="244" stroke="#43A047" stroke-width="1.8"/><text x="36" y="259" text-anchor="middle" font-size="11" font-weight="700" fill="#43A047">3</text><rect x="65" y="228" width="38" height="26" rx="3" fill="#43A047"/><rect x="103" y="228" width="14" height="26" rx="3" fill="#a5d6a7"/><rect x="117" y="228" width="14" height="26" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="131" y="228" width="14" height="26" rx="3" fill="#E8F5E9" stroke="#c8e6c9" stroke-width="1.2"/><rect x="10" y="270" width="290" height="60" rx="8" fill="#FFF3E0"/>
+    <text x="155" y="285" text-anchor="middle" font-size="11" fill="#E65100" font-weight="700">자연수에서 1을 빌려 가분수로 만들어요!</text>
+    <text x="20" y="313" font-size="10" fill="#E65100">예: 3 = 2 + </text>
+    <text x="96" y="302" text-anchor="middle" font-size="10" font-weight="700" fill="#E65100">3</text>
+    <line x1="87" y1="309" x2="105" y2="309" stroke="#E65100" stroke-width="2"/>
+    <text x="96" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="#E65100">3</text>
+    <text x="110" y="313" font-size="10" fill="#E65100"> = </text>
+    <text x="122" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#E65100">2</text>
+    <text x="146" y="305" text-anchor="middle" font-size="9" font-weight="700" fill="#E65100">3</text>
+    <line x1="135" y1="311" x2="157" y2="311" stroke="#E65100" stroke-width="1.8"/>
+    <text x="146" y="324" text-anchor="middle" font-size="9" font-weight="700" fill="#E65100">3</text></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1: 문제 풀기 -->
+<div class="section" id="tab1">
+  <div class="sec-title">✏️ 문제 풀기</div>
+  <div class="stage-bar" id="stageBar"></div>
+  <div class="stage-name" id="stageName"></div>
+  <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+  <div class="quiz-grid" id="quizGrid"></div>
+  <button class="check-btn" onclick="checkStage()">채점하기 ✅</button>
+  <div class="score-disp" id="scoreDisp"></div>
+</div>
+
+<!-- TAB 2: 오답 노트 -->
+<div class="section" id="tab2">
+  <div class="sec-title">📝 오답 노트</div>
+  <div id="wrongCont"></div>
+</div>
+
+</div>
+
+<script>
+
+const QUIZZES = [
+  {i:0,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span>`,ans:{w:0,n:3,d:4},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:1,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">9</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">9</span></span>`,ans:{w:0,n:6,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:2,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span>`,ans:{w:0,n:4,d:7},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:3,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span>`,ans:{w:0,n:3,d:5},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:4,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">8</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">8</span></span>`,ans:{w:0,n:3,d:8},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:5,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">8</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span>`,ans:{w:0,n:7,d:8},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:6,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">6</span></span>`,ans:{w:0,n:5,d:6},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:7,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">7</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span>`,ans:{w:0,n:5,d:7},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:8,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">9</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">9</span></span>`,ans:{w:0,n:7,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:9,type:"\uc9c4\ubd84\uc218 \ub367\uc148",stage:1,l:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">9</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">9</span></span>`,ans:{w:0,n:8,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ub354\ud574\uc694. \uacb0\uacfc\uac00 \uac00\ubd84\uc218\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694."},
+  {i:10,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span>`,ans:{w:0,n:1,d:4},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:11,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span>`,ans:{w:0,n:2,d:8},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:12,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">8</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span>`,ans:{w:0,n:1,d:8},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:13,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span>`,ans:{w:0,n:1,d:4},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:14,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">8</span><span class="Fd">9</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span>`,ans:{w:0,n:3,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:15,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">9</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">9</span></span>`,ans:{w:0,n:2,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:16,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">8</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">8</span></span>`,ans:{w:0,n:1,d:8},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:17,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">7</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span>`,ans:{w:0,n:4,d:7},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:18,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">6</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">6</span></span>`,ans:{w:0,n:1,d:6},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:19,type:"\uc9c4\ubd84\uc218 \ube84\uc148",stage:2,l:`<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">9</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span>`,ans:{w:0,n:2,d:9},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:20,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">9</span></span>`,ans:{w:1,n:2,d:9},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:21,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span>`,ans:{w:1,n:3,d:5},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:22,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,ans:{w:1,n:2,d:4},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:23,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">7</span></span>`,ans:{w:1,n:2,d:7},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:24,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span>`,ans:{w:1,n:2,d:5},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:25,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span>`,ans:{w:1,n:1,d:6},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:26,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">8</span></span>`,ans:{w:1,n:1,d:8},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:27,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">9</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">9</span></span>`,ans:{w:1,n:1,d:9},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:28,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">6</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span>`,ans:{w:1,n:3,d:6},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:29,type:"\uc9c4\ubd84\uc218 \ub367\uc148(\ud569>1)",stage:3,l:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span>`,ans:{w:1,n:1,d:5},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:30,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">8</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span></span>`,ans:{w:9,n:7,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:31,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">8</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">8</span></span></span>`,ans:{w:8,n:5,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:32,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">7</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,ans:{w:6,n:5,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:33,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">9</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">9</span></span></span>`,ans:{w:10,n:4,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:34,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,ans:{w:9,n:3,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:35,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">8</span></span></span>`,ans:{w:3,n:5,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:36,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">9</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">9</span></span></span>`,ans:{w:6,n:5,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:37,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span></span>`,ans:{w:9,n:6,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:38,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">6</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">6</span></span></span>`,ans:{w:7,n:4,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:39,type:"\ub300\ubd84\uc218 \ub367\uc148",stage:4,l:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span></span>`,ans:{w:3,n:3,d:5},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:40,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:7,n:1,d:4},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:41,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,ans:{w:4,n:1,d:4},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:42,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,ans:{w:11,n:2,d:5},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:43,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,ans:{w:14,n:1,d:7},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:44,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span></span>`,ans:{w:13,n:1,d:6},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:45,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span></span>`,ans:{w:11,n:1,d:6},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:46,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">8</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">9<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">8</span></span></span>`,ans:{w:14,n:5,d:8},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:47,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,ans:{w:6,n:2,d:5},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:48,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">7</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">7</span></span></span>`,ans:{w:9,n:1,d:7},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:49,type:"\ub300\ubd84\uc218 \ub367\uc148(\uc62c\ub9bc)",stage:5,l:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">9</span></span></span>`,ans:{w:9,n:3,d:9},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:50,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">9<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">7</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">7</span></span></span>`,ans:{w:6,n:2,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:51,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span></span>`,ans:{w:3,n:2,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:52,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">6</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span></span>`,ans:{w:5,n:1,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:53,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span></span>`,ans:{w:5,n:1,d:5},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:54,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">9</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">9</span></span></span>`,ans:{w:5,n:3,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:55,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">6</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span></span>`,ans:{w:5,n:2,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:56,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span></span>`,ans:{w:3,n:2,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:57,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">4</span></span></span>`,ans:{w:3,n:2,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:58,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">9</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">9</span></span></span>`,ans:{w:5,n:5,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:59,type:"\ub300\ubd84\uc218 \ube84\uc148",stage:6,l:`<span class="MF" style="color:currentColor">9<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,ans:{w:6,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:60,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>6</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">8</span></span>`,ans:{w:5,n:1,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:61,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>9</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span>`,ans:{w:8,n:1,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:62,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>8</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span>`,ans:{w:7,n:2,d:5},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:63,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>7</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,ans:{w:6,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:64,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>3</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">8</span></span>`,ans:{w:2,n:5,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:65,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>2</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">7</span></span>`,ans:{w:1,n:2,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:66,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>4</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span>`,ans:{w:3,n:4,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:67,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>3</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,ans:{w:2,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:68,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>6</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span>`,ans:{w:5,n:2,d:5},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:69,type:"\uc790\uc5f0\uc218\u2212\uc9c4\ubd84\uc218",stage:7,l:`<strong>9</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,ans:{w:8,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:70,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">7</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span></span>`,ans:{w:4,n:6,d:7},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:71,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">9<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:7,n:3,d:4},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:72,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">7</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">7</span></span></span>`,ans:{w:1,n:6,d:7},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:73,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,ans:{w:1,n:4,d:5},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:74,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">7</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">7</span></span></span>`,ans:{w:1,n:6,d:7},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:75,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span></span>`,ans:{w:6,n:4,d:5},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:76,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,ans:{w:2,n:4,d:5},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:77,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">6<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:1,n:3,d:4},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:78,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">6</span><span class="Fd">9</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">8</span><span class="Fd">9</span></span></span>`,ans:{w:4,n:7,d:9},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:79,type:"\ub300\ubd84\uc218 \ube84\uc148(\ubc1b\uc544\ub0b4\ub9bc)",stage:8,l:`<span class="MF" style="color:currentColor">8<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">9</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span></span>`,ans:{w:4,n:6,d:9},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:80,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>3</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">3</span></span></span>`,ans:{w:1,n:1,d:3},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:81,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>4</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:1,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:82,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>6</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,ans:{w:3,n:2,d:5},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:83,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>5</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:3,n:1,d:4},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:84,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>8</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">7</span></span></span>`,ans:{w:3,n:4,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:85,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>7</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">6</span></span></span>`,ans:{w:1,n:1,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:86,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>9</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">9</span></span></span>`,ans:{w:1,n:5,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:87,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>4</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span></span>`,ans:{w:1,n:3,d:7},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:88,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>6</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">8</span></span></span>`,ans:{w:2,n:3,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:89,type:"\uc790\uc5f0\uc218\u2212\ub300\ubd84\uc218",stage:9,l:`<strong>5</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">3</span></span></span>`,ans:{w:2,n:1,d:3},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:90,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,ans:{w:4,n:1,d:4},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:91,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,ans:{w:2,n:4,d:5},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+  {i:92,type:"\uc885\ud569",stage:10,l:`<strong>6</strong>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">7</span><span class="Fd">8</span></span>`,ans:{w:5,n:1,d:8},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \uace0\uccd0\uc694. \uc608: 9 = 8 + 6/6"},
+  {i:93,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">1</span><span class="Fd">9</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">9</span></span></span>`,ans:{w:10,n:4,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ub354\ud574\uc694."},
+  {i:94,type:"\uc885\ud569",stage:10,l:`<strong>8</strong>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">3<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">9</span></span></span>`,ans:{w:4,n:4,d:9},hw:true,hint:"\uc790\uc5f0\uc218\ub97c (\uc790\uc5f0\uc218-1)\uacfc \ubd84\ubaa8/\ubd84\ubaa8 \ub85c \ubc14\uafbc \ub4a4 \ub300\ubd84\uc218\ub97c \ube7c\uc694!"},
+  {i:95,type:"\uc885\ud569",stage:10,l:`<span class="F" style="color:currentColor"><span class="Fn">5</span><span class="Fd">7</span></span>`,op:"+",r:`<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">7</span></span>`,ans:{w:1,n:2,d:7},hw:true,hint:"\ubd84\uc790\ub07c\ub9ac \ub354\ud558\uba74 \ubd84\ubaa8\ubcf4\ub2e4 \ud06c\uba74 \ub300\ubd84\uc218\ub85c \ubc14\uafd4\uc694!"},
+  {i:96,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">7<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">6</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">2<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">6</span></span></span>`,ans:{w:5,n:1,d:6},hw:true,hint:"\uc790\uc5f0\uc218\ub07c\ub9ac, \ubd84\uc218\ub07c\ub9ac \ub530\ub85c \ube7c\uc694. \ubd84\uc218 \ubd80\ubd84\uc740 \ud070 \uc218\uc5d0\uc11c \uc791\uc740 \uc218\ub97c \ube7c\uc694."},
+  {i:97,type:"\uc885\ud569",stage:10,l:`<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span>`,op:"\u2212",r:`<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span>`,ans:{w:0,n:1,d:4},hw:false,hint:"\ubd84\ubaa8\ub294 \uadf8\ub300\ub85c! \ubd84\uc790\ub07c\ub9ac \ube7c\uc694."},
+  {i:98,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">5<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">4</span></span></span>`,op:"+",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">3</span><span class="Fd">4</span></span></span>`,ans:{w:7,n:1,d:4},hw:true,hint:"\ubd84\uc218 \ud569\uc774 \uac00\ubd84\uc218\uba74 \uc790\uc5f0\uc218\uc5d0 1\uc744 \uc62c\ub824\uc694!"},
+  {i:99,type:"\uc885\ud569",stage:10,l:`<span class="MF" style="color:currentColor">4<span class="F" style="color:currentColor"><span class="Fn">2</span><span class="Fd">5</span></span></span>`,op:"\u2212",r:`<span class="MF" style="color:currentColor">1<span class="F" style="color:currentColor"><span class="Fn">4</span><span class="Fd">5</span></span></span>`,ans:{w:2,n:3,d:5},hw:true,hint:"\ubd84\uc218 \ubd80\ubd84\ub07c\ub9ac \ubabb \ube7c\uba74 \uc790\uc5f0\uc218\uc5d0\uc11c 1\uc744 \ube4c\ub824\uc694! \uc608: 3\uacfc1/5 \u2192 2\uacfc6/5"},
+];
+
+const STAGE_NAMES = ["\uc9c4\ubd84\uc218\uc758 \ub367\uc148 (\ud569 &lt; 1)", "\uc9c4\ubd84\uc218\uc758 \ube84\uc148", "\uc9c4\ubd84\uc218\uc758 \ub367\uc148 (\ud569 &gt; 1)", "\ub300\ubd84\uc218\uc758 \ub367\uc148 (\ubc1b\uc544\uc62c\ub9bc \uc5c6\uc74c)", "\ub300\ubd84\uc218\uc758 \ub367\uc148 (\ubc1b\uc544\uc62c\ub9bc \uc788\uc74c)", "\ub300\ubd84\uc218\uc758 \ube84\uc148 (\ubc1b\uc544\ub0b4\ub9bc \uc5c6\uc74c)", "\uc790\uc5f0\uc218 \u2212 \uc9c4\ubd84\uc218", "\ub300\ubd84\uc218\uc758 \ube84\uc148 (\ubc1b\uc544\ub0b4\ub9bc)", "\uc790\uc5f0\uc218 \u2212 \ub300\ubd84\uc218", "\uc885\ud569 \ubb38\uc81c"];
+const TOTAL=100, PER=10, NUM_S=10;
+let cur=0, scores=Array(NUM_S).fill(null), wrongSet=new Set();
+
+// Tab switching
+const tabs=[document.getElementById('tab0'),document.getElementById('tab1'),document.getElementById('tab2')];
+const navBtns=document.querySelectorAll('.nav-tab');
+function switchTab(i){
+  tabs.forEach((t,j)=>t.classList.toggle('active',j===i));
+  navBtns.forEach((b,j)=>b.classList.toggle('active',j===i));
+  if(i===2) renderWrong();
+}
+
+function maxU(){for(let s=0;s<NUM_S;s++){if(scores[s]!==true)return s;}return NUM_S-1;}
+
+// Stage bar
+function buildBar(){
+  const bar=document.getElementById('stageBar');
+  bar.innerHTML='';
+  const mu=maxU();
+  for(let s=0;s<NUM_S;s++){
+    const b=document.createElement('button');
+    const done=scores[s]===true, locked=s>mu;
+    b.className='stage-btn'+(s===cur?' active':'')+(done?' done':'')+(locked?' locked':'');
+    b.textContent=(s+1)+'단계'+(done?' ✅':'');
+    b.title=STAGE_NAMES[s];
+    b.onclick=(()=>{const ss=s;return()=>tryStage(ss);})();
+    bar.appendChild(b);
+  }
+}
+
+function tryStage(s){
+  if(s>maxU()){showPopup('⬅ 앞 단계를 먼저 완료해요!','e');return;}
+  cur=s;renderStage();
+}
+
+function renderStage(){
+  buildBar();
+  document.getElementById('stageName').innerHTML=(cur+1)+'단계: '+STAGE_NAMES[cur];
+  document.getElementById('progFill').style.width='0%';
+  document.getElementById('scoreDisp').textContent='';
+  buildGrid();
+}
+
+function buildGrid(){
+  const g=document.getElementById('quizGrid');
+  g.innerHTML='';
+  const base=cur*PER;
+  for(let i=base;i<base+PER;i++){
+    const p=QUIZZES[i];
+    const card=document.createElement('div');
+    card.className='quiz-card';card.id='qc'+i;
+    const wI=p.hw
+      ?`<input class="ai ai-whole" id="qi${i}w" type="number" placeholder="?" min="0" max="99">`
+      :`<input style="display:none" id="qi${i}w" type="hidden" value="0">`;
+    card.innerHTML=`
+      <div class="q-num">문제 ${i-base+1}/${PER} &mdash; ${p.type}</div>
+      <div class="q-prob">${p.l}<span class="q-op">${p.op}</span>${p.r}<span style="font-weight:900;margin-left:4px">=</span></div>
+      <div class="ainp-group">
+        ${wI}
+        <div class="ainp-col">
+          <input class="ai" id="qi${i}n" type="number" placeholder="?" min="0" max="99">
+          <div class="ai-bar"></div>
+          <input class="ai" id="qi${i}d" type="number" placeholder="?" min="1" max="99">
+        </div>
+        <span class="q-mark" id="qm${i}"></span>
+      </div>`;
+    g.appendChild(card);
+  }
+}
+
+function checkStage(){
+  const base=cur*PER;
+  let ok=0;
+  for(let i=base;i<base+PER;i++){
+    const p=QUIZZES[i];
+    const w=parseFloat(document.getElementById('qi'+i+'w').value)||0;
+    const n=parseFloat(document.getElementById('qi'+i+'n').value)||0;
+    const d=parseFloat(document.getElementById('qi'+i+'d').value)||1;
+    const nn=document.getElementById('qi'+i+'n').value;
+    const nd=document.getElementById('qi'+i+'d').value;
+    const empty=(!nn&&!nd);
+    const uv=w+n/d, av=p.ans.w+p.ans.n/p.ans.d;
+    const good=!empty&&Math.abs(uv-av)<0.06;
+    const card=document.getElementById('qc'+i);
+    card.classList.toggle('correct',good);card.classList.toggle('wrong',!good);
+    ['qi'+i+'w','qi'+i+'n','qi'+i+'d'].forEach(id=>{
+      const el=document.getElementById(id);if(!el||el.style.display==='none')return;
+      el.classList.toggle('ok',good);el.classList.toggle('ng',!good);
+    });
+    document.getElementById('qm'+i).textContent=good?'✅':'❌';
+    if(good){wrongSet.delete(i);ok++;}else{wrongSet.add(i);}
+  }
+  const pct=Math.round(ok/PER*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('scoreDisp').textContent=ok+'/'+PER+' 정답 ('+pct+'%)';
+  document.getElementById('scoreNum').textContent=countRight();
+  if(ok===PER){
+    scores[cur]=true;buildBar();confetti();
+    showPopup('🎊 '+(cur+1)+'단계 완료!'+(cur<NUM_S-1?' 다음 단계 열렸어요!':'모두 완료!'),'s');
+  }else{
+    showPopup(ok+'/'+PER+' 정답. 틀린 문제를 확인해요!','e');
+  }
+}
+
+function countRight(){
+  let c=0;for(let s=0;s<NUM_S;s++){if(scores[s]===true)c+=PER;}return c;
+}
+
+function renderWrong(){
+  const c=document.getElementById('wrongCont');
+  const idxs=[...wrongSet].sort((a,b)=>a-b);
+  if(!idxs.length){
+    c.innerHTML='<div class="empty-note"><div class="emoji">🎉</div><div style="font-size:1.1rem;font-weight:700">오답 노트가 비어있어요!</div><div style="margin-top:8px;color:var(--text-m)">모든 문제를 맞혔어요!</div></div>';
+    return;
+  }
+  c.innerHTML='';
+  idxs.forEach(idx=>{
+    const p=QUIZZES[idx];
+    const wI=p.hw
+      ?`<input class="ai ai-whole" id="nr${idx}w" type="number" placeholder="?" min="0" max="99">`
+      :`<input style="display:none" id="nr${idx}w" type="hidden" value="0">`;
+    const card=document.createElement('div');
+    card.className='note-card';card.id='nc'+idx;
+    card.innerHTML=`
+      <div style="font-size:.8rem;color:var(--text-m);margin-bottom:6px">문제 ${idx+1} &mdash; ${p.type}</div>
+      <div class="q-prob" style="font-size:1.05rem;margin-bottom:10px">${p.l}<span class="q-op">${p.op}</span>${p.r}<span style="font-weight:900;margin-left:4px">= ?</span></div>
+      <div class="nc-hint"><strong>💡 힌트:</strong> ${p.hint}</div>
+      <div class="nc-retry">
+        <div class="nc-retry-label">✏️ 다시 풀어봐요!</div>
+        <div class="ainp-group">
+          ${wI}
+          <div class="ainp-col">
+            <input class="ai" id="nr${idx}n" type="number" placeholder="?" min="0" max="99">
+            <div class="ai-bar"></div>
+            <input class="ai" id="nr${idx}d" type="number" placeholder="?" min="1" max="99">
+          </div>
+          <span id="nrr${idx}" style="font-size:1.3rem;margin-left:6px"></span>
+        </div>
+        <button class="btn-nc" onclick="checkNote(${idx})">확인 ✅</button>
+      </div>`;
+    c.appendChild(card);
+  });
+}
+
+function checkNote(idx){
+  const p=QUIZZES[idx];
+  const w=parseFloat(document.getElementById('nr'+idx+'w')?.value)||0;
+  const n=parseFloat(document.getElementById('nr'+idx+'n')?.value)||0;
+  const d=parseFloat(document.getElementById('nr'+idx+'d')?.value)||1;
+  const nn=document.getElementById('nr'+idx+'n')?.value;
+  const nd=document.getElementById('nr'+idx+'d')?.value;
+  const empty=(!nn&&!nd);
+  const good=!empty&&Math.abs((w+n/d)-(p.ans.w+p.ans.n/p.ans.d))<0.06;
+  document.getElementById('nrr'+idx).textContent=good?'✅':'❌';
+  if(good){
+    wrongSet.delete(idx);
+    showPopup('🎉 정답! 오답 노트에서 삭제됐어요!','s');
+    setTimeout(()=>renderWrong(),900);
+  }else{
+    showPopup('💪 다시 한번 생각해봐요!','e');
+  }
+}
+
+let pt;
+function showPopup(msg,t='s'){
+  const el=document.getElementById('popup');
+  el.textContent=msg;el.className='popup '+t+' show';
+  clearTimeout(pt);pt=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+function confetti(){
+  const em=['🎉','⭐','🌟','✨','🎊','📚','🏆'];
+  for(let i=0;i<22;i++){
+    const el=document.createElement('div');el.className='cf';
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDelay=Math.random()*1.5+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3500);
+  }
+}
+
+// init
+buildBar();
+renderStage();
+
+</script>
+</body>
+</html>
